@@ -27,15 +27,15 @@ CREATE_ANNOUNCE_UNAUTORIZED = (By.XPATH, '//*[text()="Чтобы размест�
 ANNOUNCE_TITLE = (By.CSS_SELECTOR, "input[name='name']") 
 ANNOUNCE_DESCRIPTION = (By.CSS_SELECTOR, "textarea[name='description']")
 ANNOUNCE_PRICE = (By.CSS_SELECTOR, "input[name='price']")
-CATEGORY_DROPDOWN = (By.XPATH, '//*[@id="root"]/div/div[2]/div/form/div[2]/div[2]/div[1]/button')
+CATEGORY_DROPDOWN = (By.XPATH, "//input[@name='category']/following-sibling::button")
 CATEGORY_CHOICE = (By.XPATH, "//*[text()='Хобби']")
 RADIO_CONDITION = (By.XPATH, "//div[@class='radioUnput_inputRegular__FbVbr']")
-TOWN_DROPDOWN = (By.XPATH, '//*[@id="root"]/div/div[2]/div/form/div[3]/div[1]/button')
+TOWN_DROPDOWN = (By.XPATH, "//input[@name='city']/following-sibling::button")
 TOWN_CHOICE = (By.XPATH, "//*[text()='Санкт-Петербург']")
 ANNOUNCE_PUBLIC = (By.XPATH, "//*[text()='Опубликовать']")
 CARD_TITLE = (By.CSS_SELECTOR, "[class='h2']")
 CARD_GRID = (By.CSS_SELECTOR, ".editIcon")
-PAGINATION = ('By.CLASS_NAME, "pagination_shell__c6Llq')
+PAGINATION = (By.CLASS_NAME, "pagination_shell__c6Llq")
 
 
     
