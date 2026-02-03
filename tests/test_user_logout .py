@@ -10,21 +10,21 @@ def test_user_logout(driver):
 
     driver.get(BASE_URL)
 
-    driver.find_element(*MainPageLocators.REGISTRATION_LOGIN_BUTTON).click()
+    driver.find_element(*REGISTRATION_LOGIN_BUTTON).click()
 
-    driver.find_element(*FormLocators.USERNAME_INPUT).send_keys(VALID_LOGIN)
-    driver.find_element(*FormLocators.PASSWORD_INPUT).send_keys(VALID_PASSWORD)
+    driver.find_element(*USERNAME_INPUT).send_keys(VALID_LOGIN)
+    driver.find_element(*PASSWORD_INPUT).send_keys(VALID_PASSWORD)
 
-    driver.find_element(*FormLocators.LOGIN_BUTTON).click()
+    driver.find_element(*LOGIN_BUTTON).click()
 
-    WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(MainPageLocators.USER_AVATAR))
+    WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(USER_AVATAR))
 
-    driver.find_element(*MainPageLocators.LOGOUT_BUTTON).click()
+    driver.find_element(*LOGOUT_BUTTON).click()
 
-    WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located((By.XPATH, "//*[text()='Вход и регистрация']")))
+    WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located((REGISTRATION_LOGIN_BUTTON)))
 
-    assert driver.find_element(*MainPageLocators.REGISTRATION_LOGIN_BUTTON)
-    assert driver.find_elements(*MainPageLocators.USER_AVATAR) == []
-    assert driver.find_elements(*MainPageLocators.USER_NAME) == []
+    assert driver.find_element(*REGISTRATION_LOGIN_BUTTON)
+    assert driver.find_elements(*USER_AVATAR) == []
+    assert driver.find_elements(*USER_NAME) == []
 
 

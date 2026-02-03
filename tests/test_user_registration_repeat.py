@@ -12,21 +12,21 @@ def test_user_registration_repeat(driver):
 
     driver.get(BASE_URL)
 
-    driver.find_element(*MainPageLocators.REGISTRATION_LOGIN_BUTTON).click()
-    driver.find_element(*FormLocators.NO_ACC_BUTTON).click()
+    driver.find_element(*REGISTRATION_LOGIN_BUTTON).click()
+    driver.find_element(*NO_ACC_BUTTON).click()
 
-    driver.find_element(*FormLocators.USERNAME_INPUT).send_keys(VALID_LOGIN)
-    driver.find_element(*FormLocators.PASSWORD_INPUT).send_keys(VALID_PASSWORD)
-    driver.find_element(*FormLocators.SUBMIT_PASSWORD_INPUT).send_keys(VALID_PASSWORD)
+    driver.find_element(*USERNAME_INPUT).send_keys(VALID_LOGIN)
+    driver.find_element(*PASSWORD_INPUT).send_keys(VALID_PASSWORD)
+    driver.find_element(*SUBMIT_PASSWORD_INPUT).send_keys(VALID_PASSWORD)
 
-    driver.find_element(*FormLocators.CREATE_ACCOUNT).click()
+    driver.find_element(*CREATE_ACCOUNT).click()
 
-    WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(FormLocators.EMAIL_ERROR))
+    WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(EMAIL_ERROR))
 
-    assert driver.find_element(*FormLocators.EMAIL_ERROR)
-    assert driver.find_element(*FormLocators.PASS_ERROR)
-    assert driver.find_element(*FormLocators.SUBMIT_PASS_ERROR)
-    assert driver.find_element(*FormLocators.MESSAGE_ERROR)
+    assert driver.find_element(*EMAIL_ERROR)
+    assert driver.find_element(*PASS_ERROR)
+    assert driver.find_element(*SUBMIT_PASS_ERROR)
+    assert driver.find_element(*MESSAGE_ERROR)
 
 
 
