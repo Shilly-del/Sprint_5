@@ -12,14 +12,14 @@ from selenium.webdriver.common.action_chains import ActionChains
 
 def test_autorized_create_announce(driver):
 
-    driver.get(BASE_URL)
+    driver.get(Urls.BASE)
     
     WebDriverWait(driver, 3).until(expected_conditions.element_to_be_clickable(REGISTRATION_LOGIN_BUTTON))
     driver.find_element(*REGISTRATION_LOGIN_BUTTON).click()
 
     WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(USERNAME_INPUT))
-    driver.find_element(*USERNAME_INPUT).send_keys(VALID_LOGIN)
-    driver.find_element(*PASSWORD_INPUT).send_keys(VALID_PASSWORD)
+    driver.find_element(*USERNAME_INPUT).send_keys(Users.VALID_LOGIN)
+    driver.find_element(*PASSWORD_INPUT).send_keys(Users.VALID_PASSWORD)
     driver.find_element(*LOGIN_BUTTON).click()
 
     WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(USER_AVATAR))
@@ -27,7 +27,7 @@ def test_autorized_create_announce(driver):
 
     WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(ANNOUNCE_TITLE))
 
-    new_title = f"Хотдоги_{random.randint(100, 999)}"
+    new_title = f"Печеньки_{random.randint(100, 999)}"
 
     driver.find_element(*ANNOUNCE_TITLE).send_keys(new_title)
     driver.find_element(*CATEGORY_DROPDOWN).click()
@@ -35,8 +35,8 @@ def test_autorized_create_announce(driver):
     driver.find_element(*RADIO_CONDITION).click()
     driver.find_element(*TOWN_DROPDOWN).click()
     driver.find_element(*TOWN_CHOICE).click()
-    driver.find_element(*ANNOUNCE_DESCRIPTION).send_keys(DESCRIPTION)
-    driver.find_element(*ANNOUNCE_PRICE).send_keys(PRICE)
+    driver.find_element(*ANNOUNCE_DESCRIPTION).send_keys(Announces.DESCRIPTION)
+    driver.find_element(*ANNOUNCE_PRICE).send_keys(Announces.PRICE)
     driver.find_element(*ANNOUNCE_PUBLIC).click()
 
     WebDriverWait(driver, 3).until(expected_conditions.element_to_be_clickable(USER_AVATAR))
@@ -48,7 +48,7 @@ def test_autorized_create_announce(driver):
     last_page = element.text
     pag_space = last_page.rfind(' ')
     last_page = last_page[pag_space:]
-    last_url = f'{URL_LIST}/{last_page[1:]}'
+    last_url = f'{Urls.API_LIST}/{last_page[1:]}'
 
     ls = driver.execute_script("return window.localStorage;")
     token = f'Bearer {ls['token']}'

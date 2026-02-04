@@ -1,9 +1,16 @@
-BASE_URL = "https://qa-desk.stand.praktikum-services.ru/"
-VALID_LOGIN = 'pridantsev_31@mail.ru'
-VALID_PASSWORD = 'some_password'
-LOGIN_URL = "https://qa-desk.stand.praktikum-services.ru/login"
-NEW_REG_URL = 'https://qa-desk.stand.praktikum-services.ru/regiatration'
-URL_LIST = 'https://qa-desk.stand.praktikum-services.ru/api/profile/listings'
-DESCRIPTION = 'Горячие, свежие, с соусом!'
-PRICE = 75
+class Urls:
+    BASE = "https://qa-desk.stand.praktikum-services.ru/"
+    LOGIN = f"{BASE}login"
+    NEW_REG = f'{BASE}regiatration'
+    API_LIST = f'{BASE}api/profile/listings'
+
+# Логин
+class Users:
+    VALID_LOGIN = 'pridantsev_31@mail.ru'
+    VALID_PASSWORD = 'some_password'
+
+# Создание объявления
+class Announces:
+    DESCRIPTION = 'Горячие, свежие, с соусом!'
+    PRICE = 75
 

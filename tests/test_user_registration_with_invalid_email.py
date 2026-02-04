@@ -9,14 +9,14 @@ from constants.constants import *
 
 def test_user_registration_with_invalid_email(driver, incorrect_email):
 
-    driver.get(BASE_URL)
+    driver.get(Urls.BASE)
 
     driver.find_element(*REGISTRATION_LOGIN_BUTTON).click()
     driver.find_element(*NO_ACC_BUTTON).click()
 
     driver.find_element(*USERNAME_INPUT).send_keys(incorrect_email)
-    driver.find_element(*PASSWORD_INPUT).send_keys(VALID_PASSWORD)
-    driver.find_element(*SUBMIT_PASSWORD_INPUT).send_keys(VALID_PASSWORD)
+    driver.find_element(*PASSWORD_INPUT).send_keys(Users.VALID_PASSWORD)
+    driver.find_element(*SUBMIT_PASSWORD_INPUT).send_keys(Users.VALID_PASSWORD)
 
     driver.find_element(*CREATE_ACCOUNT).click()
 

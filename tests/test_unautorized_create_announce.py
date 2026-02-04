@@ -8,7 +8,7 @@ from constants.constants import *
 
 def test_unatorized_create_announcement(driver):
 
-    driver.get(BASE_URL)
+    driver.get(Urls.BASE)
 
     driver.find_element(*CREATE_ANNOUNCEMENT).click()
 

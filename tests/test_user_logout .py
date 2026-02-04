@@ -8,12 +8,12 @@ from constants.constants import *
 
 def test_user_logout(driver):
 
-    driver.get(BASE_URL)
+    driver.get(Urls.BASE)
 
     driver.find_element(*REGISTRATION_LOGIN_BUTTON).click()
 
-    driver.find_element(*USERNAME_INPUT).send_keys(VALID_LOGIN)
-    driver.find_element(*PASSWORD_INPUT).send_keys(VALID_PASSWORD)
+    driver.find_element(*USERNAME_INPUT).send_keys(Users.VALID_LOGIN)
+    driver.find_element(*PASSWORD_INPUT).send_keys(Users.VALID_PASSWORD)
 
     driver.find_element(*LOGIN_BUTTON).click()
 

@@ -10,7 +10,7 @@ from constants.constants import *
 
 def test_user_registration(driver):
 
-    driver.get(BASE_URL)
+    driver.get(Urls.BASE)
 
     driver.find_element(*REGISTRATION_LOGIN_BUTTON).click()
     driver.find_element(*NO_ACC_BUTTON).click()
@@ -18,8 +18,8 @@ def test_user_registration(driver):
     new_user = f"pridantsev_{random.randint(100, 999)}@mail.ru"
 
     driver.find_element(*USERNAME_INPUT).send_keys(new_user)
-    driver.find_element(*PASSWORD_INPUT).send_keys(VALID_PASSWORD)
-    driver.find_element(*SUBMIT_PASSWORD_INPUT).send_keys(VALID_PASSWORD)
+    driver.find_element(*PASSWORD_INPUT).send_keys(Users.VALID_PASSWORD)
+    driver.find_element(*SUBMIT_PASSWORD_INPUT).send_keys(Users.VALID_PASSWORD)
 
     driver.find_element(*CREATE_ACCOUNT).click()
 
@@ -27,7 +27,7 @@ def test_user_registration(driver):
 
     current_url = driver.current_url
 
-    assert current_url == NEW_REG_URL
+    assert current_url == Urls.NEW_REG
     assert driver.find_element(*USER_AVATAR)
     assert driver.find_element(*USER_NAME)
 
