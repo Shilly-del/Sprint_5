@@ -25,9 +25,7 @@ def test_user_registration(driver):
 
     WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(USER_AVATAR))
 
-    current_url = driver.current_url
-
-    assert current_url == Urls.NEW_REG
+    assert driver.current_url == Urls.NEW_REG
     assert driver.find_element(*USER_AVATAR)
     assert driver.find_element(*USER_NAME)
 

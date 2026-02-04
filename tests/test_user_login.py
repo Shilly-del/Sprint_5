@@ -17,12 +17,8 @@ def test_user_login(driver):
 
     driver.find_element(*LOGIN_BUTTON).click()
 
-    WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(USER_AVATAR))
-
-    current_url = driver.current_url
-
-    assert current_url == Urls.LOGIN
-    assert driver.find_element(*USER_AVATAR)
+    assert WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(USER_AVATAR))
+    assert driver.current_url == Urls.LOGIN
     assert driver.find_element(*USER_NAME)
 
 

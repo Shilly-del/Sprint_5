@@ -42,6 +42,7 @@ def test_autorized_create_announce(driver):
     WebDriverWait(driver, 3).until(expected_conditions.element_to_be_clickable(USER_AVATAR))
     element = driver.find_element(*USER_AVATAR)
     ActionChains(driver).move_to_element(element).click().perform()
+    
     WebDriverWait(driver, 3).until(expected_conditions.presence_of_element_located(PAGINATION))
     element = driver.find_element(*PAGINATION)
     ActionChains(driver).move_to_element(element).perform()

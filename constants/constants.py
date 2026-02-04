@@ -8,6 +8,7 @@ class Urls:
 class Users:
     VALID_LOGIN = 'pridantsev_31@mail.ru'
     VALID_PASSWORD = 'some_password'
+    INVALID_EMAILS = ['@mail.ru', 'pridantsev_1974mail.ru', 'pridantsev_1974@.ru', 'pridantsev_1974@mailru', 'pridantsev_1974@mail.r']
 
 # Создание объявления
 class Announces:
