@@ -6,7 +6,6 @@ USER_AVATAR = (By.CSS_SELECTOR, "[class='circleSmall']")
 USER_NAME = (By.CSS_SELECTOR, "[class='profileText name']")
 LOGOUT_BUTTON = (By.XPATH, "//*[@type='button' and text()='Выйти']")
 CREATE_ANNOUNCEMENT = (By.XPATH, "//*[text()='Разместить объявление']")
-HEADER = (By.CLASS_NAME, 'header_flexRow__Xdqv1')
     
 # LoginFormLocators:
 USERNAME_INPUT = (By.CSS_SELECTOR, "input[name='email']")
@@ -33,9 +32,7 @@ RADIO_CONDITION = (By.XPATH, "//div[@class='radioUnput_inputRegular__FbVbr']")
 TOWN_DROPDOWN = (By.XPATH, "//input[@name='city']/following-sibling::button")
 TOWN_CHOICE = (By.XPATH, "//*[text()='Санкт-Петербург']")
 ANNOUNCE_PUBLIC = (By.XPATH, "//*[text()='Опубликовать']")
-CARD_TITLE = (By.CSS_SELECTOR, "[class='h2']")
-CARD_GRID = (By.CSS_SELECTOR, ".editIcon")
-PAGINATION = (By.CLASS_NAME, "pagination_shell__c6Llq")
+ANNOUNCE_LIST = (By.XPATH, "//*[text()='Мои объявления']")
 
 
     
